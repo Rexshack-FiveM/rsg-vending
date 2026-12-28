@@ -1,0 +1,35 @@
+# rsg-vending
+Usable vending machines for the RSG FiveM framework (GTA V Enhanced). Every drink, water, coffee and snack machine that stands on the map sells real items, with stock that refills over time.
+
+## How it works
+1. Aim at a machine with rsg-target (hold Left Alt) and choose **Vending machine**. Without rsg-target: walk up to it and press E.
+2. Choose a product and how many, and press **Buy**. You pay in cash.
+3. Your character takes the product out of the machine, with the game's own animation and sounds. It is in your pockets right away, so nothing is lost when you walk off or press X.
+4. Eat or drink it from the inventory.
+
+| Machine | Sells (price before the economy's multiplier and tax) |
+|---|---|
+| eCola | eCola $5, water $6 |
+| Sprunk | Sprunk $5, water $6 |
+| Newer drinks machine | eCola $5, Sprunk $5, water $6 |
+| Water | water $6 |
+| Coffee | coffee $5, hot chocolate $5 |
+| Snacks | crisps $4, chocolate bar $4, sweets $3 |
+
+A full machine has 10 of each product. One of each comes back every 6 minutes.
+
+## Install
+1. Put `rsg-vending` in `resources` and add `ensure rsg-vending` after `rsg-inventory` in server.cfg. It has no tables.
+2. Needs rsg-core and rsg-inventory 2.25.0 (for the pictures). Optional: rsg-target, rsg-economy, rsg-police.
+3. The seven new items are added to rsg-inventory by themselves.
+
+Settings: `shared/config.lua`.
+
+## Discord log
+Channel `vending`: `set rsg_webhook_vending "https://discord.com/api/webhooks/..."` in server.cfg (or the default `set rsg_webhook`). Logged: purchases of $25 or more (`Config.LogSales`, `Config.LogMinimum`).
+
+Not tested in game yet; see "To check in game" in DOCS.md.
+
+## Support
+- https://buymeacoffee.com/rexshack
+- https://rexshack.tebex.store
