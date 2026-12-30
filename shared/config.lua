@@ -37,6 +37,10 @@ Config.Machines = {
         models = { 'prop_vend_snak_01', 'prop_vend_snak_01_tu' },
         items = { { item = 'crisps', price = 4, prop = 'v_ret_ml_chips2' }, { item = 'chocolate_bar', price = 4, prop = 'prop_choc_ego' }, { item = 'sweets', price = 3, prop = 'prop_candy_pqs' } },
     },
+    cigarettes = { -- the pack comes from rsg-smoking, which also opens it
+        models = { 'prop_vend_fags_01' },
+        items = { { item = 'cigarette_pack', price = 12, prop = 'p_fag_packet_01_s' } },
+    },
 }
 
 -- Added to rsg-inventory when they are missing. Change them later in the admin menu, not here. Weights in grams.

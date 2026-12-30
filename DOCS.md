@@ -6,7 +6,7 @@
 The machines are part of the game's map, so there is no list of places: every machine of a known model works where it stands. The models, the spot where the player stands, the taking animation, the moment the can is in the hand and the sound bank come from the game's own vending machine scripts (`ob_vend1`, `ob_vend2`).
 
 ## Requirements
-rsg-core, rsg-inventory. Optional: rsg-target (without it a prompt and the E key), rsg-economy (prices, tax, demand), rsg-police (a cuffed player cannot use a machine; a player in jail can).
+rsg-core, rsg-inventory. Optional: rsg-target (without it a prompt and the E key), rsg-economy (prices, tax, demand), rsg-police (a cuffed player cannot use a machine; a player in jail can), rsg-smoking (opens the packs of the cigarette machine).
 
 ## Settings (`shared/config.lua`)
 | Setting | Meaning |
@@ -50,7 +50,7 @@ Channel `vending`: `set rsg_webhook_vending "<url>"`. Event: `purchase`. Switche
 
 ## To check in game
 - The player stands right in front of each kind of machine. The two coffee models `p_ld_coffee_vend_01` and `p_ld_coffee_vend_s` and the snack model `prop_vend_snak_01_tu` are not in the game's vending script.
-- Bottle, cup, crisps, chocolate and sweets in the hand while taking them out: the game only does this with cans.
+- Bottle, cup, crisps, chocolate, sweets and the pack of cigarettes in the hand while taking them out: the game only does this with cans.
 - Drinking a can from the inventory (the game's drinking animation, 3.5 seconds), and how the cup, crisps and sweets sit in the hand.
 - The sounds of the machine.
 - That the game's own "Press E to buy a soda" does not show up as well.
@@ -60,6 +60,9 @@ Unused code is gone. Nothing works differently.
 
 ## 1.0.2: targeting
 Every machine near the player now has a target zone in the shape of its own model, so aiming anywhere at it works. Before, it only worked when the game reported which map object was hit and that it was not broken. The reach is 2.5 m instead of 1.8 m (`Config.Distance`).
+
+## 1.1.0: cigarette machine
+The cigarette machines on the map (`prop_vend_fags_01`) sell packs of cigarettes (`cigarette_pack`, 25 g) for $12 before the economy's multiplier and tax. The pack is the item of rsg-smoking: open it for 20 cigarettes. Without rsg-smoking the pack cannot be opened.
 
 ## Support
 - https://buymeacoffee.com/rexshack
