@@ -55,6 +55,9 @@ Channel `vending`: `set rsg_webhook_vending "<url>"`. Event: `purchase`. Switche
 - The sounds of the machine.
 - That the game's own "Press E to buy a soda" does not show up as well.
 
+## 1.0.1: clean-up
+Unused code is gone. Nothing works differently.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 body{margin:0;font:14px 'Segoe UI',Inter,system-ui,sans-serif;color:var(--tx);background:transparent;user-select:none;overflow:hidden}
 [hidden]{display:none!important}
-.mut{color:var(--mut);font-size:12px}.good{color:var(--ok)}.warn{color:var(--bad)}
+.mut{color:var(--mut);font-size:12px}.warn{color:var(--bad)}
 #page{position:fixed;inset:0;display:grid;place-items:center;background:#0007}
 .box{max-width:94vw;max-height:88vh;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 70px #000a;overflow:hidden}
 header{display:flex;align-items:center;gap:14px;padding:14px 18px;background:#141a27;border-bottom:1px solid var(--line)}

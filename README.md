@@ -30,6 +30,9 @@ Channel `vending`: `set rsg_webhook_vending "https://discord.com/api/webhooks/..
 
 Not tested in game yet; see "To check in game" in DOCS.md.
 
+## 1.0.1: clean-up
+Unused code is gone. Nothing works differently.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
