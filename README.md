@@ -33,6 +33,9 @@ Not tested in game yet; see "To check in game" in DOCS.md.
 ## 1.0.1: clean-up
 Unused code is gone. Nothing works differently.
 
+## 1.0.2: targeting
+Every machine near the player now has a target zone in the shape of its own model, so aiming anywhere at it works. Before, it only worked when the game reported which map object was hit and that it was not broken. The reach is 2.5 m instead of 1.8 m (`Config.Distance`).
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

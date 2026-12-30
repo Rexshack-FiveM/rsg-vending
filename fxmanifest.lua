@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 name 'rsg-vending'
 author 'RexShack'
-version '1.0.1'
+version '1.0.2'
 repository 'https://github.com/Rexshack-FiveM/rsg-vending'
 description 'RSG vending machines for FiveM for GTA V Enhanced: every drink, water, coffee and snack machine on the map sells real items, with stock that refills over time'
 shared_scripts { '@rsg-core/shared/locale.lua', '@rsg-core/shared/callback.lua', 'shared/config.lua' }

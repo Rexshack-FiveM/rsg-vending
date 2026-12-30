@@ -4,7 +4,7 @@ local labels = LocaleTable()
 local kinds, models = {}, {} -- kinds[model hash] = kind; models = every hash
 for kind, m in pairs(Config.Machines) do
     for _, name in ipairs(m.models) do
-        kinds[joaat(name)] = kind
+        kinds[joaat(name) & 0xFFFFFFFF] = kind
         models[#models + 1] = joaat(name)
     end
 end
@@ -53,13 +53,13 @@ local function show(res)
     end)
 end
 
-local function usable(ent)
-    return not page and not taking and not IsPedInAnyVehicle(PlayerPedId(), true) and not HasObjectBeenBroken(ent, false)
-end
+local function usable() return not page and not taking and not IsPedInAnyVehicle(PlayerPedId(), true) end
+-- The same number for a model, whether the game gives it with or without a sign.
+local function kindOf(ent) return kinds[GetEntityModel(ent) & 0xFFFFFFFF] end
 
 local function open(ent)
-    local kind = DoesEntityExist(ent) and kinds[GetEntityModel(ent)]
-    if not kind or not usable(ent) then return end
+    local kind = DoesEntityExist(ent) and kindOf(ent)
+    if not kind or not usable() then return end
     local pos = GetEntityCoords(ent)
     machine = { ent = ent, pos = pos }
     show(Callback.await('open', kind, pos.x, pos.y, pos.z))
@@ -153,23 +153,69 @@ RegisterNUICallback('buy', function(d, cb)
 end)
 
 ---------------------------------------------------------------- the machines
-local function register()
-    exports['rsg-target']:addModel(models, { { name = 'vending_machine', label = L('target'), icon = 'fa-solid fa-store', distance = Config.Distance,
-        canInteract = usable,
-        onSelect = function(d)
-            local ent = type(d) == 'table' and d.entity or d
-            CreateThread(function() open(ent) end)
-        end } })
+-- Each machine nearby gets a target zone in the shape of its own model. Aiming anywhere at the machine then works, also when the
+-- game does not say which map object the aim ray has hit.
+local zones, SCAN = {}, 8.0 -- zones[place] = { id, ent }; metres around the player
+
+local function nearestOf(model, pos, range)
+    local ent = GetClosestObjectOfType(pos.x, pos.y, pos.z, range, model, false, false, false)
+    return ent ~= 0 and ent or nil
 end
-CreateThread(function() if useTarget() then register() end end)
-AddEventHandler('onClientResourceStart', function(res) if res == 'rsg-target' and Config.UseTarget then register() end end)
+
+local function around(pos)
+    local list = {}
+    local function add(ent)
+        local at = GetEntityCoords(ent)
+        if #(at - pos) <= SCAN then list[('%.1f %.1f %.1f'):format(at.x, at.y, at.z)] = ent end
+    end
+    for _, model in ipairs(models) do
+        local ent = nearestOf(model, pos, SCAN)
+        if ent then add(ent) end
+    end
+    if next(list) then -- there can be more of the same kind in a row
+        for _, ent in ipairs(GetGamePool('CObject')) do if kindOf(ent) then add(ent) end end
+    end
+    return list
+end
+
+local function addZone(ent)
+    local min, max = GetModelDimensions(GetEntityModel(ent))
+    local mid = (min + max) / 2
+    return exports['rsg-target']:addBoxZone({ name = 'rsg-vending', coords = GetOffsetFromEntityInWorldCoords(ent, mid.x, mid.y, mid.z),
+        size = max - min + vector3(0.2, 0.2, 0.2), rotation = GetEntityHeading(ent),
+        options = { { name = 'vending_machine', label = L('target'), icon = 'fa-solid fa-store', distance = Config.Distance, canInteract = usable,
+            onSelect = function() CreateThread(function() open(ent) end) end } } })
+end
+
+local function clearZones()
+    if GetResourceState('rsg-target') == 'started' then for _, z in pairs(zones) do exports['rsg-target']:removeZone(z.id) end end
+    zones = {}
+end
+
+CreateThread(function()
+    while true do
+        if useTarget() then
+            local found = around(GetEntityCoords(PlayerPedId()))
+            for place, z in pairs(zones) do
+                if found[place] ~= z.ent then -- gone, or the game made it again
+                    exports['rsg-target']:removeZone(z.id)
+                    zones[place] = nil
+                end
+            end
+            for place, ent in pairs(found) do if not zones[place] then zones[place] = { id = addZone(ent), ent = ent } end end
+        end
+        Wait(1000)
+    end
+end)
+-- A restarted rsg-target has forgotten the zones; the loop above adds them again.
+AddEventHandler('onClientResourceStop', function(res) if res == 'rsg-target' then zones = {} end end)
 
 -- Without rsg-target: a prompt at the nearest machine.
 local function nearest(pos)
     local best, gap
     for _, model in ipairs(models) do
-        local ent = GetClosestObjectOfType(pos.x, pos.y, pos.z, Config.Distance, model, false, false, false)
-        if ent ~= 0 then
+        local ent = nearestOf(model, pos, Config.Distance)
+        if ent then
             local g = #(GetEntityCoords(ent) - pos)
             if not gap or g < gap then best, gap = ent, g end
         end
@@ -183,10 +229,10 @@ CreateThread(function()
         if not useTarget() then
             local ent = nearest(GetEntityCoords(PlayerPedId()))
             wait = 500
-            if ent and usable(ent) then
+            if ent and usable() then
                 local till = GetGameTimer() + 500
                 wait = 0
-                while GetGameTimer() < till and usable(ent) do
+                while GetGameTimer() < till and usable() do
                     BeginTextCommandDisplayHelp('STRING')
                     AddTextComponentSubstringPlayerName(L('prompt'))
                     EndTextCommandDisplayHelp(0, false, true, -1)
@@ -203,6 +249,7 @@ AddEventHandler('rsg-core:client:dataChanged', function(data) if not data then c
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
     close()
+    clearZones()
     if taking then ClearPedTasks(PlayerPedId()) end
     dropProp()
 end)

@@ -1,6 +1,6 @@
 Config = {
     UseTarget = true,       -- rsg-target when it runs; otherwise a prompt and the E key
-    Distance = 1.8,         -- metres from the machine
+    Distance = 2.5,         -- metres from the player to the spot on the machine they aim at
     PayWith = 'cash',       -- 'cash' or 'bank'
     MaxStock = 10,          -- pieces of each product in a full machine (the game's own machines sell out after 10)
     RefillMinutes = 6,      -- one piece of each product comes back this often
